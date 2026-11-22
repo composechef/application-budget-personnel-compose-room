@@ -1,0 +1,20 @@
+name: Build
+
+# Compile la branche à chaque push : on sait tout de suite si une mise à jour de version
+# casse le projet. Sur la branche final, la même action lance aussi les tests.
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Compile
+        run: ./gradlew :app:assembleDebug
