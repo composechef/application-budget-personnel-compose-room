@@ -4,7 +4,6 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,8 +41,8 @@ import com.composechef.tirelire.feature.transactioneditor.component.AmountField
 import com.composechef.tirelire.feature.transactioneditor.component.CategoryPicker
 import com.composechef.tirelire.feature.transactioneditor.component.DateField
 import com.composechef.tirelire.feature.transactioneditor.component.DeleteTransactionDialog
-import com.composechef.tirelire.feature.transactioneditor.component.TransactionTypeSelector
 import com.composechef.tirelire.feature.transactioneditor.component.NoteField
+import com.composechef.tirelire.feature.transactioneditor.component.TransactionTypeSelector
 import java.time.LocalDate
 
 /** Le formulaire d'ajout ou de modification d'une transaction. */
@@ -93,12 +92,20 @@ fun TransactionEditorScreen(
     ) { padding ->
         when (uiState) {
             TransactionEditorUiState.Loading,
-            TransactionEditorUiState.Saved,
-            -> LoadingState(modifier = Modifier.padding(padding))
+            TransactionEditorUiState.Saved -> {
+                LoadingState(
+                    modifier = Modifier.padding(padding)
+                )
+            }
+
             is TransactionEditorUiState.Ready -> TransactionEditorForm(
                 accounts = uiState.accounts,
-                padding = padding,
                 onSave = onSave,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .consumeWindowInsets(padding)
+                    .imePadding()
             )
         }
     }
@@ -117,15 +124,11 @@ fun TransactionEditorScreen(
 @Composable
 private fun TransactionEditorForm(
     accounts: List<Account>,
-    padding: PaddingValues,
     onSave: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(padding)
-            .consumeWindowInsets(padding)
-            .imePadding(),
+        modifier = modifier,
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(
